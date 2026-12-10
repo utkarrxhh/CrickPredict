@@ -1,0 +1,38 @@
+{
+  "rules_file": "configs/dream11_t20_scoring_2026-12-04.json",
+  "rules_sha256": "664bf6d2339d4cffc4d846f9775698794a4bdb33d119e98f587c5eb3a401f673",
+  "rule_version": "2026-12-04",
+  "primary_scenario": "fantasy_points_bowler_highest_haul_lower",
+  "fitted_scenarios": [
+    "fantasy_points_bowler_highest_haul_lower",
+    "fantasy_points_non_bowler_highest_haul_lower"
+  ],
+  "retained_historical_scenarios": [
+    "fantasy_points_bowler_highest_haul_lower",
+    "fantasy_points_bowler_highest_haul_upper_individual",
+    "fantasy_points_bowler_cumulative_haul_lower",
+    "fantasy_points_bowler_cumulative_haul_upper_individual",
+    "fantasy_points_non_bowler_highest_haul_lower",
+    "fantasy_points_non_bowler_highest_haul_upper_individual",
+    "fantasy_points_non_bowler_cumulative_haul_lower",
+    "fantasy_points_non_bowler_cumulative_haul_upper_individual"
+  ],
+  "interpretation": "Historical current-rule-equivalent regular-play scenario. Official roles and lineups are unavailable.",
+  "primary_role_treatment": "Bowler scoring scenario applied hypothetically to every row. Omit role-dependent duck and strike-rate points.",
+  "alternate_role_treatment": "Separate non-bowler model includes duck and strike-rate adjustments. Caller explicitly chooses scenario.",
+  "batting": "Runs, four/six bonuses and highest batting milestone.",
+  "bowling": "Wickets, LBW/bowled, dot balls, maidens, economy and highest-tier haul; cumulative haul retained for sensitivity.",
+  "fielding": "Catches, three-catch bonus and stumpings. Conservative run-out attribution is used in fitted targets.",
+  "runout": "Individual upper bounds are sensitivity outcomes. They are non-additive across fielders in ambiguous events.",
+  "bonuses": "Reconstructed starting-XI and activated substitute bonus candidates are tracked separately and excluded. No captain multipliers or super-over points.",
+  "component_weights": {
+    "target_batting_runs": 1,
+    "target_fours": 4,
+    "target_sixes": 6,
+    "target_wickets": 30,
+    "target_bowling_dot_balls": 1,
+    "target_catches": 8
+  },
+  "component_exclusions": "Milestones, role adjustments, LBW/bowled bonus, maidens, economy, haul bonuses, stumpings, three-catch bonus, run-outs and lineup/substitute points.",
+  "availability": "Conditional proxy trained on reconstructed eligible participants. Manual probabilities only. Rankings exclude unavailable candidates."
+}

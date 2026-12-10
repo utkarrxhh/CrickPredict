@@ -1,0 +1,48 @@
+/* Cricket field palette for the local operations dashboard. */
+:root {
+  --pitch: #10362a;
+  --field: #1b5943;
+  --chalk: #eef6f0;
+  --lime: #c6ed79;
+}
+[data-testid="stSidebar"] {
+  border-right: 1px solid rgba(28, 92, 68, .18);
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+  border-radius: .45rem;
+}
+[data-testid="stMainBlockContainer"] {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  max-width: 1440px;
+}
+.cp-hero {
+  color: #fff;
+  border-radius: 1.05rem;
+  padding: clamp(1.5rem, 5vw, 3.3rem);
+  margin-bottom: 1.4rem;
+  background:
+    linear-gradient(100deg, rgba(13, 42, 32, .99) 25%, rgba(18, 72, 48, .72) 100%),
+    repeating-linear-gradient(120deg, #245b44 0 45px, #2b694d 45px 90px);
+}
+.cp-hero h1 {
+  color: #f6fff9;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  margin: 0 0 .7rem;
+  letter-spacing: -.045em;
+}
+.cp-hero p { color: #e0f0e4; margin: 0; max-width: 50ch; }
+.cp-hero .cp-label { color: var(--lime); font-size: .85rem; font-weight: 700; margin-bottom: .55rem; }
+[data-testid="stMetric"] {
+  border: 1px solid rgba(51, 120, 90, .23);
+  border-radius: .8rem;
+  padding: .85rem 1rem;
+  height: 100%;
+}
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 1.4rem; }
+  .cp-hero { border-radius: .75rem; }
+}

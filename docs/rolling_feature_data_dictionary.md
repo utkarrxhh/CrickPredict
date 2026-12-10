@@ -1,0 +1,121 @@
+# CrickPredict Rolling Feature Data Dictionary
+
+Features use historical appearances strictly before the
+prediction match date.
+
+All matches on the prediction date are excluded from history.
+
+Feature and target datasets are stored separately.
+
+## Feature columns
+- `match_id`
+- `player_id`
+- `player_name`
+- `match_date`
+- `season`
+- `venue`
+- `team`
+- `opponent`
+- `history_matches_before`
+- `days_since_previous_appearance`
+- `career_runs_before`
+- `career_balls_faced_before`
+- `career_dismissals_before`
+- `career_batting_average_before`
+- `career_strike_rate_before`
+- `career_wickets_before`
+- `career_bowling_runs_before`
+- `career_legal_balls_before`
+- `career_bowling_average_before`
+- `career_bowling_economy_before`
+- `career_catches_before`
+- `career_stumpings_before`
+- `matches_in_last_5`
+- `runs_sum_last_5`
+- `runs_mean_last_5`
+- `runs_median_last_5`
+- `runs_std_last_5`
+- `balls_faced_last_5`
+- `strike_rate_last_5`
+- `dismissals_last_5`
+- `batting_average_last_5`
+- `fours_last_5`
+- `sixes_last_5`
+- `wickets_last_5`
+- `bowling_runs_last_5`
+- `legal_balls_bowled_last_5`
+- `bowling_economy_last_5`
+- `bowling_average_last_5`
+- `bowling_strike_rate_last_5`
+- `dot_balls_last_5`
+- `catches_last_5`
+- `stumpings_last_5`
+- `run_out_involvements_last_5`
+- `maiden_overs_candidate_last_5`
+- `matches_in_last_10`
+- `runs_sum_last_10`
+- `runs_mean_last_10`
+- `runs_median_last_10`
+- `runs_std_last_10`
+- `balls_faced_last_10`
+- `strike_rate_last_10`
+- `dismissals_last_10`
+- `batting_average_last_10`
+- `fours_last_10`
+- `sixes_last_10`
+- `wickets_last_10`
+- `bowling_runs_last_10`
+- `legal_balls_bowled_last_10`
+- `bowling_economy_last_10`
+- `bowling_average_last_10`
+- `bowling_strike_rate_last_10`
+- `dot_balls_last_10`
+- `catches_last_10`
+- `stumpings_last_10`
+- `run_out_involvements_last_10`
+- `maiden_overs_candidate_last_10`
+- `matches_in_last_15`
+- `runs_sum_last_15`
+- `runs_mean_last_15`
+- `runs_median_last_15`
+- `runs_std_last_15`
+- `balls_faced_last_15`
+- `strike_rate_last_15`
+- `dismissals_last_15`
+- `batting_average_last_15`
+- `fours_last_15`
+- `sixes_last_15`
+- `wickets_last_15`
+- `bowling_runs_last_15`
+- `legal_balls_bowled_last_15`
+- `bowling_economy_last_15`
+- `bowling_average_last_15`
+- `bowling_strike_rate_last_15`
+- `dot_balls_last_15`
+- `catches_last_15`
+- `stumpings_last_15`
+- `run_out_involvements_last_15`
+- `maiden_overs_candidate_last_15`
+
+## Target columns
+- `match_id`
+- `player_id`
+- `target_roster_listed`
+- `target_participated_regular`
+- `target_super_over_only`
+- `target_batting_runs`
+- `target_balls_faced`
+- `target_fours`
+- `target_sixes`
+- `target_is_out`
+- `target_not_out`
+- `target_duck`
+- `target_wickets`
+- `target_bowling_runs`
+- `target_legal_balls`
+- `target_bowling_dot_balls`
+- `target_lbw_bowled_wickets`
+- `target_maiden_overs_candidate`
+- `target_catches`
+- `target_stumpings`
+- `target_run_out_involvements`

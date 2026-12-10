@@ -1,0 +1,51 @@
+/* Compact night-match design system. */
+:root {
+  --cp-ink: #090f19;
+  --cp-surface: #131e2c;
+  --cp-line: #26384a;
+  --cp-muted: #a9b9ca;
+  --cp-lime: #c8f469;
+}
+[data-testid="stMainBlockContainer"] { max-width: 1470px; padding-top: 2.5rem; padding-bottom: 3rem; }
+[data-testid="stSidebar"] { border-right: 1px solid var(--cp-line); }
+[data-testid="stAppDeployButton"] { display: none; }
+[data-testid="stBaseButton-primary"] { color: var(--cp-ink); font-weight: 700; }
+[data-testid="stMetric"] {
+  border: 1px solid var(--cp-line); background: var(--cp-surface);
+  border-radius: 12px; padding: .7rem .95rem; height: 100%;
+}
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+.cp-banner, .cp-match {
+  border: 1px solid var(--cp-line);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 96% 0%, #244437, transparent 57%), #111c2c;
+  padding: clamp(1rem, 3vw, 2.2rem);
+  margin: 0 0 1rem;
+}
+.cp-banner h1 { font-size: clamp(2.2rem, 6vw, 4.1rem); color: #f2f8ff; line-height: 1; letter-spacing: -.06em; margin: .3rem 0 .7rem; }
+.cp-match h2 { color: #edf5ff; margin: .3rem 0; font-size: clamp(1.15rem, 3vw, 1.9rem); }
+.cp-banner p, .cp-match p { color: var(--cp-muted); margin: 0; }
+.cp-kicker { font-size: .75rem; font-weight: 800; letter-spacing: .12em; color: var(--cp-lime) !important; }
+.cp-field {
+  border-radius: 34% / 16%;
+  margin: .5rem 0 1rem; padding: clamp(1rem, 5%, 2.8rem);
+  border: 1px solid #3c6753;
+  color: #edf9f1;
+  background:
+    radial-gradient(ellipse at center, transparent 64%, rgba(128, 199, 156, .22) 65%, transparent 66%),
+    repeating-linear-gradient(0deg, #13382c 0 44px, #153d2f 44px 88px);
+}
+.cp-role-row { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; align-items: center; margin: .55rem 0; }
+.cp-role-row > strong { font-size: .75rem; color: #d1f8bf; }
+.cp-player-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.cp-player-chip {
+  background: #102730; border: 1px solid #426457; border-radius: 6px;
+  font-size: .79rem; padding: .35rem .55rem; color: #f3fbf9;
+}
+.cp-player-chip b { color: var(--cp-lime); padding-left: .25rem; }
+@media (max-width: 650px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 1.4rem; }
+  .cp-role-row { grid-template-columns: 1fr; }
+  .cp-player-row { justify-content: flex-start; }
+  .cp-field { border-radius: 18px; padding: .85rem; }
+}

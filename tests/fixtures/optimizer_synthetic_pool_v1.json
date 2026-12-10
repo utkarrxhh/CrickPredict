@@ -1,0 +1,28 @@
+{
+  "source": "Synthetic one-match pool. All player identities, roles, credits, activation probabilities and performance scores are hypothetical.",
+  "columns": ["player_id", "team", "fantasy_role", "credits", "conditional_expected_points", "availability_status", "activation_probability", "locked", "excluded", "conservative_score", "upside_score"],
+  "rows": [
+    ["P01", "Cobalt", "WK", 10.0, 64, "confirmed_starting_xi", 1, false, false, 50, 78],
+    ["P02", "Cobalt", "BAT", 10.0, 58, "confirmed_starting_xi", 1, false, false, 45, 74],
+    ["P03", "Cobalt", "BAT", 9.5, 55, "confirmed_starting_xi", 1, false, false, 47, 67],
+    ["P04", "Cobalt", "AR", 10.0, 71, "confirmed_starting_xi", 1, true, false, 57, 85],
+    ["P05", "Cobalt", "AR", 9.5, 61, "confirmed_starting_xi", 1, false, false, 48, 79],
+    ["P06", "Cobalt", "BOWL", 9.0, 59, "confirmed_starting_xi", 1, false, false, 46, 75],
+    ["P07", "Cobalt", "BOWL", 8.0, 51, "confirmed_starting_xi", 1, false, false, 45, 59],
+    ["P08", "Cobalt", "BAT", 7.0, 47, "confirmed_starting_xi", 1, false, false, 40, 54],
+    ["P09", "Cobalt", "BOWL", 7.0, 43, "confirmed_starting_xi", 1, false, false, 36, 52],
+    ["P10", "Cobalt", "WK", 6.5, 42, "nominated_substitute", 0.7, false, false, 19, 40],
+    ["P11", "Amber", "WK", 7.5, 53, "confirmed_starting_xi", 1, false, false, 44, 61],
+    ["P12", "Amber", "BAT", 9.5, 60, "confirmed_starting_xi", 1, false, false, 44, 82],
+    ["P13", "Amber", "BAT", 8.0, 54, "confirmed_starting_xi", 1, false, false, 45, 65],
+    ["P14", "Amber", "BAT", 6.5, 46, "confirmed_starting_xi", 1, false, false, 40, 62],
+    ["P15", "Amber", "AR", 8.0, 55, "confirmed_starting_xi", 1, false, false, 45, 73],
+    ["P16", "Amber", "BOWL", 9.0, 57, "confirmed_starting_xi", 1, false, false, 48, 69],
+    ["P17", "Amber", "BOWL", 7.5, 50, "confirmed_starting_xi", 1, false, false, 41, 65],
+    ["P18", "Amber", "BOWL", 6.0, 42, "confirmed_starting_xi", 1, false, false, 35, 54],
+    ["P19", "Amber", "AR", 7.0, 77, "unconfirmed", null, false, false, 42, 87],
+    ["P20", "Amber", "BAT", 6.0, 90, "unavailable", 0, false, false, 0, 0],
+    ["P21", "Cobalt", "BOWL", 7.0, 80, "confirmed_starting_xi", 1, false, true, 71, 90],
+    ["P22", "Amber", "BOWL", 6.0, -4, "confirmed_starting_xi", 1, false, false, -10, 1]
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "archive": {
+    "bytes": 996696,
+    "distribution": "private release candidate only",
+    "sha256": "bc285ab88fdd0d005e5b2193db56c2e3185b441d6aa8cc9be48cf3839195f04a"
+  },
+  "files": {
+    "artifacts/fantasy_v1/evaluation.json": {
+      "bytes": 17474,
+      "sha256": "e8a7d209f5a839f56dc52b164921ed913cfd8baed98e7eabd124f4f463779000"
+    },
+    "artifacts/fantasy_v1/manifest.json": {
+      "bytes": 8479,
+      "sha256": "a1a60f0bd52dad3a99e8298019afafef107501cb5981c898a913d1868ef0a7fd"
+    },
+    "artifacts/fantasy_v1/non_bowler.joblib": {
+      "bytes": 417108,
+      "sha256": "d13b9f081f5b3358c45be1b279420669059dc99dcd22d7ef7f848e94ad5520f7"
+    },
+    "artifacts/fantasy_v1/preprocessor.joblib": {
+      "bytes": 18632,
+      "sha256": "59f6f110f68dd89b453fa69a803fd931b193658c4506a6b0b38a1fcd5cd61d01"
+    },
+    "artifacts/fantasy_v1/primary.joblib": {
+      "bytes": 417451,
+      "sha256": "d204fe49d0e7c81346837b5bfd029f95b80ce5cdf01fad19014a5919c18a53f5"
+    },
+    "artifacts/fantasy_v1/scoring_contract.json": {
+      "bytes": 2412,
+      "sha256": "6e13134cff0dac802c037ea4f7f9370ae1d2d7cdd66aead59607cc12834373f8"
+    },
+    "artifacts/fantasy_v1/uncertainty.json": {
+      "bytes": 561,
+      "sha256": "dfea9877788ceec470c149fc2da8aaaf74065aa61265f247656daeb38993247e"
+    },
+    "artifacts/final_evaluation_v1/evaluation.json": {
+      "bytes": 55293,
+      "sha256": "a6b36123c88a137ca8ba14108d00abad8be4a48148eb6b037f8877523cda595a"
+    },
+    "artifacts/final_evaluation_v1/manifest.json": {
+      "bytes": 27436,
+      "sha256": "297294a2dfac905a0d1ff6f86a84a8ac47c904aebc3de55b3bebe536ec76a9b8"
+    },
+    "artifacts/v2_experiments/evaluation.json": {
+      "bytes": 54288,
+      "sha256": "73916c36bf5e525a386618f403331b4a549ad2f3a53d4dc95ab6fc8bf2f38eac"
+    },
+    "data/attribution/cricsheet_ipl_LICENSE.txt": {
+      "bytes": 19977,
+      "sha256": "11a6d83734845ad09d809667aa219857a5b985b28c258a2eebf5677668a6bd3b"
+    },
+    "data/attribution/cricsheet_ipl_source.txt": {
+      "bytes": 946,
+      "sha256": "94b049add33293654d8cbd578554b084e49866eb14eaa1e71fd3d0b0fd455c80"
+    },
+    "data/attribution/cricsheet_register_ATTRIBUTION.md": {
+      "bytes": 920,
+      "sha256": "20557a826c300c516e529e6d944cd330817e26880a70373bc1584cb44e07d80c"
+    },
+    "data/processed/deliveries.parquet": {
+      "bytes": 615229,
+      "sha256": "41b405925b7ae354f13f7b6e9801d3c4a7f754e5de87575a013f7cafef732c25"
+    },
+    "data/processed/final_feature_schema.json": {
+      "bytes": 7920,
+      "sha256": "d245aed64e6c012be9e38cfb4908576321467956d5887d9530364cfd04ac6ab9"
+    },
+    "data/processed/innings.parquet": {
+      "bytes": 11563,
+      "sha256": "d2935d96b6d8c58ff01e83f53a6cbc900ec617e1f1f02a1a51bd4f0746425f84"
+    },
+    "data/processed/match_temporal_split.parquet": {
+      "bytes": 5442,
+      "sha256": "599225adcb0f8c5fc7d85171d9f4d647263cb037890112da3e93984ce0b49bcb"
+    },
+    "data/processed/matches.parquet": {
+      "bytes": 19671,
+      "sha256": "96a20358f51fb595d5ec126d70a4f4a0cb748672c7bde4504d5dffe7cd35b281"
+    },
+    "data/processed/player_match_stats.parquet": {
+      "bytes": 208730,
+      "sha256": "39e224866d1d97f985a36ca43982f5fdd9a4e097997040de3fc8217185910131"
+    },
+    "data/processed/players.parquet": {
+      "bytes": 14205,
+      "sha256": "eb15a0fa13ef7d77ab94c0d2994a168ec3b1db503247c017273d2dfa606d7648"
+    }
+  },
+  "format": 1,
+  "scope": "CrickPredict V3 interactive runtime, 1095 development matches only"
+}

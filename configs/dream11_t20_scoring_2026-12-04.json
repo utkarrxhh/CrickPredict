@@ -1,0 +1,114 @@
+{
+    "project": "CrickPredict",
+    "rule_name": "Dream11 T20",
+    "retrieved_on": "2026-12-04",
+    "source": "https://www.dream11.com/games/fantasy-cricket/how-to-play",
+    "format": "T20",
+    "batting": {
+        "run": 1,
+        "boundary_bonus": 4,
+        "six_bonus": 6,
+        "milestone_bonuses": {
+            "25": 4,
+            "50": 8,
+            "75": 12,
+            "100": 16
+        },
+        "milestone_rule": "100-run bonus replaces smaller batting milestones",
+        "duck": -2,
+        "strike_rate": {
+            "minimum_balls": 10,
+            "bands": [
+                {
+                    "condition": ">170",
+                    "points": 6
+                },
+                {
+                    "condition": "150.01_to_170",
+                    "points": 4
+                },
+                {
+                    "condition": "130_to_150",
+                    "points": 2
+                },
+                {
+                    "condition": "60_to_70",
+                    "points": -2
+                },
+                {
+                    "condition": "50_to_59.99",
+                    "points": -4
+                },
+                {
+                    "condition": "<50",
+                    "points": -6
+                }
+            ]
+        }
+    },
+    "bowling": {
+        "dot_ball": 1,
+        "wicket_excluding_run_out": 30,
+        "lbw_bowled_bonus": 8,
+        "wicket_haul_bonuses": {
+            "3": 4,
+            "4": 8,
+            "5": 12
+        },
+        "wicket_haul_bonus_interpretation": "Verify before implementing",
+        "maiden_over": 12,
+        "economy_rate": {
+            "minimum_legal_balls": 12,
+            "bands": [
+                {
+                    "condition": "<5",
+                    "points": 6
+                },
+                {
+                    "condition": "5_to_5.99",
+                    "points": 4
+                },
+                {
+                    "condition": "6_to_7",
+                    "points": 2
+                },
+                {
+                    "condition": "10_to_11",
+                    "points": -2
+                },
+                {
+                    "condition": "11.01_to_12",
+                    "points": -4
+                },
+                {
+                    "condition": ">12",
+                    "points": -6
+                }
+            ]
+        },
+        "bye_and_legbye_dot_ball_credit": true
+    },
+    "fielding": {
+        "catch": 8,
+        "three_catch_bonus": 4,
+        "stumping": 12,
+        "run_out_direct_hit": 12,
+        "run_out_not_direct_hit": 6
+    },
+    "additional": {
+        "announced_lineup": 4,
+        "eligible_playing_substitute": 4,
+        "captain_multiplier": 2.0,
+        "vice_captain_multiplier": 1.5,
+        "super_over_points": 0
+    },
+    "historical_reconstruction": {
+        "apply_current_rules_to_all_seasons": true,
+        "exclude_super_over_performance": true,
+        "exclude_unverified_lineup_bonus": true,
+        "exclude_unverified_substitute_bonus": true,
+        "exclude_unverified_run_out_fielder_bonus": true,
+        "captain_and_vice_captain_applied_during_team_optimisation": true,
+        "label": "current_rule_equivalent_fantasy_points"
+    }
+}

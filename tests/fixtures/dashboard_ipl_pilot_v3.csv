@@ -1,0 +1,23 @@
+player_id,player_name,team,fantasy_role,credits,availability_status,activation_probability,locked,excluded
+4bd09374,Akash Madhwal,MI,BOWL,7.0,nominated_substitute,0.60,false,false
+3204c99f,Gerald Coetzee,MI,BOWL,8.0,confirmed_starting_xi,,false,false
+dbe50b21,Hardik Pandya,MI,AR,9.0,confirmed_starting_xi,,false,false
+752f7486,Ishan Kishan,MI,WK,8.5,confirmed_starting_xi,,false,false
+462411b3,Jasprit Bumrah,MI,BOWL,9.5,confirmed_starting_xi,,false,false
+62af8546,Mohammad Nabi,MI,AR,7.0,confirmed_starting_xi,,false,false
+c5aef772,Romario Shepherd,MI,AR,7.5,confirmed_starting_xi,,false,false
+740742ef,Rohit Sharma,MI,BAT,9.0,confirmed_starting_xi,,false,false
+271f83cd,Suryakumar Yadav,MI,BAT,9.5,confirmed_starting_xi,,false,false
+f1f99156,Tim David,MI,BAT,7.5,confirmed_starting_xi,,false,false
+b0482a1d,Tilak Varma,MI,BAT,8.0,confirmed_starting_xi,,false,false
+0a67aec0,Akash Deep,RCB,BOWL,7.0,unavailable,,false,false
+3355b542,Faf du Plessis,RCB,BAT,9.0,confirmed_starting_xi,,false,false
+b681e71e,Glenn Maxwell,RCB,AR,9.0,confirmed_starting_xi,,false,false
+c03f1114,Dinesh Karthik,RCB,WK,7.5,confirmed_starting_xi,,false,false
+da934ee8,Mahipal Lomror,RCB,AR,7.0,unconfirmed,,false,false
+2f49c897,Mohammed Siraj,RCB,BOWL,8.5,confirmed_starting_xi,,false,false
+8db7f47f,Reece Topley,RCB,BOWL,7.5,confirmed_starting_xi,,false,false
+c740ea83,Rajat Patidar,RCB,BAT,8.0,confirmed_starting_xi,,false,false
+ba607b88,Virat Kohli,RCB,BAT,9.5,confirmed_starting_xi,,false,false
+54e52590,Vijaykumar Vyshak,RCB,BOWL,7.0,confirmed_starting_xi,,false,false
+9caf69a1,Will Jacks,RCB,AR,8.0,nominated_substitute,0.65,false,false

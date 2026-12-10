@@ -1,0 +1,15 @@
+{
+  "version": "synthetic_example_v1",
+  "description": "Illustrative contest settings for synthetic demonstrations. These settings have not been verified against current Dream11 contest rules.",
+  "lineup_size": 11,
+  "credit_budget": 91.0,
+  "max_per_franchise": 7,
+  "role_limits": {
+    "WK": [1, 3],
+    "BAT": [3, 6],
+    "AR": [1, 4],
+    "BOWL": [3, 6]
+  },
+  "captain_multiplier": 2.0,
+  "vice_captain_multiplier": 1.5
+}

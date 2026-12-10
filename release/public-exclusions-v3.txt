@@ -1,0 +1,32 @@
+# Review-only exclusion list. The public allowlist controls staging.
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+.venv/
+.git/
+.pytest_cache/
+**/__pycache__/
+**/.DS_Store
+logs/
+notebooks/
+data/raw/
+data/interim/
+data/processed/
+data/reference/ipl_squads_v1/
+data/reference/cricsheet_register/people.csv
+data/reference/cricsheet_register/names.csv
+data/reference/cricsheet_register/manifest.json
+artifacts/**/*.joblib
+artifacts/**/*.parquet
+artifacts/xgboost_benchmark/
+artifacts/xgboost_backup_before_rerun/
+artifacts/baseline_models/
+artifacts/optimizer_v1/
+scripts 2/
+scripts 3/
+*.bak
+*.zip
+*.sqlite
+*.db

@@ -1,0 +1,4 @@
+/* Keep long franchise labels and bars within the full dashboard content area. */
+[data-testid="stVegaLiteChart"] {
+  max-width: 100%;
+}

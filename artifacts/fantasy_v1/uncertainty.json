@@ -1,0 +1,23 @@
+{
+  "method": "Add empirical P10/P50/P90 signed residual offsets to conditional point predictions.",
+  "nominal_coverage": 0.8,
+  "calibration_start": "2023-05-07",
+  "scenarios": {
+    "fantasy_points_bowler_highest_haul_lower": {
+      "offsets": [
+        -45.07826232910156,
+        -11.37070083618164,
+        61.08035278320313
+      ],
+      "rows": 573
+    },
+    "fantasy_points_non_bowler_highest_haul_lower": {
+      "offsets": [
+        -45.43125686645508,
+        -10.949623107910156,
+        64.5329734802247
+      ],
+      "rows": 573
+    }
+  }
+}

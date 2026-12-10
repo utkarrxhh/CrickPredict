@@ -1,0 +1,23 @@
+player_id,player_name,team,fantasy_role,credits,availability_status,activation_probability,locked,excluded
+29e95537,Ajinkya Rahane,Chennai Super Kings,BAT,8.0,confirmed_starting_xi,,false,false
+eade4650,Daryl Mitchell,Chennai Super Kings,AR,8.5,confirmed_starting_xi,,false,false
+e4a0deae,Mitchell Santner,Chennai Super Kings,AR,7.5,nominated_substitute,0.60,false,false
+bb351c23,Moeen Ali,Chennai Super Kings,AR,8.0,confirmed_starting_xi,,false,false
+4a8a2e3b,MS Dhoni,Chennai Super Kings,WK,8.0,confirmed_starting_xi,,false,false
+ba5e1069,Rachin Ravindra,Chennai Super Kings,AR,8.0,unconfirmed,,false,false
+fe93fd9d,Ravindra Jadeja,Chennai Super Kings,AR,9.5,confirmed_starting_xi,,true,false
+45a43fe2,Ruturaj Gaikwad,Chennai Super Kings,BAT,9.5,confirmed_starting_xi,,false,false
+a4e37e47,Shivam Dube,Chennai Super Kings,BAT,8.5,confirmed_starting_xi,,false,false
+30df8c66,Simarjeet Singh,Chennai Super Kings,BOWL,7.0,confirmed_starting_xi,,false,false
+46a9bea1,Tushar Deshpande,Chennai Super Kings,BOWL,7.5,confirmed_starting_xi,,false,false
+d5130a30,Sai Sudharsan,Gujarat Titans,BAT,9.0,confirmed_starting_xi,,false,false
+d67d5f00,David Miller,Gujarat Titans,BAT,8.0,confirmed_starting_xi,,false,false
+5d2eea49,Kartik Tyagi,Gujarat Titans,BOWL,7.0,unavailable,,false,false
+7dcb9bc9,Shahrukh Khan,Gujarat Titans,BAT,7.5,confirmed_starting_xi,,false,false
+759ac88f,Mohit Sharma,Gujarat Titans,BOWL,8.5,confirmed_starting_xi,,false,false
+afa7e784,Matthew Wade,Gujarat Titans,WK,7.5,confirmed_starting_xi,,false,false
+efc04be7,Noor Ahmad,Gujarat Titans,BOWL,8.0,confirmed_starting_xi,,false,false
+39a2dfa8,Rahul Tewatia,Gujarat Titans,AR,7.5,confirmed_starting_xi,,false,false
+5f547c8b,Rashid Khan,Gujarat Titans,BOWL,9.0,confirmed_starting_xi,,false,false
+cdc6bdba,Sandeep Warrier,Gujarat Titans,BOWL,7.0,nominated_substitute,0.55,false,false
+b4b99816,Shubman Gill,Gujarat Titans,BAT,9.5,confirmed_starting_xi,,false,false
