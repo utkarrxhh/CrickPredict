@@ -11,7 +11,7 @@ import streamlit as st
 
 from app import crickpredict_dashboard_v1 as previous
 from app.dashboard_data_v1 import (
-    ARTIFACTS, CSVProvider, FIRST_PREDICTION_DATE, MAX_CANDIDATES, ROLES, STATUSES,
+    runtime_artifacts, CSVProvider, FIRST_PREDICTION_DATE, MAX_CANDIDATES, ROLES, STATUSES,
     ManualProvider, MatchContext, export_csv, illustrative_rules, optimize_match,
 )
 from app.dashboard_data_v2 import CorrectedPilotProvider, corrected_example
@@ -21,7 +21,6 @@ from crickpredict.fantasy.optimizer import ContestRules
 ASSETS = Path(__file__).with_name("assets_v2")
 LIME = "#c8f469"
 TEAL = "#46c5a0"
-HOLDOUT = ARTIFACTS / "final_evaluation_v1"
 POINT_FIELDS = previous.PREDICTION_COLUMNS
 AVAILABILITY = {
     "confirmed_starting_xi": "Confirmed XI", "nominated_substitute": "Substitute",
@@ -48,9 +47,13 @@ def example_file():
     return corrected_example(previous.catalog()[0])
 
 
+def holdout_path():
+    return runtime_artifacts() / "final_evaluation_v1"
+
+
 @st.cache_data(show_spinner=False)
-def holdout_report():
-    return json.loads((HOLDOUT / "evaluation.json").read_text())
+def holdout_report(path):
+    return json.loads((path / "evaluation.json").read_text())
 
 
 def match_header():
@@ -334,10 +337,10 @@ def analytics():
     v2, fantasy, manifest = previous.evaluation_reports()
     final, validation, assumptions = st.tabs(["Final holdout", "Development validation", "Methodology"])
     with final:
-        if not (HOLDOUT / "evaluation.json").is_file():
+        if not (holdout_path() / "evaluation.json").is_file():
             st.info("The frozen evaluation report is not available in this workspace.")
         else:
-            report = holdout_report()
+            report = holdout_report(holdout_path())
             st.subheader("Final holdout · walk-forward")
             kpis = st.columns(3)
             kpis[0].metric("Matches", report["matches"])
@@ -395,7 +398,7 @@ def analytics():
         }), hide_index=True, width="stretch")
     with assumptions:
         st.subheader("Frozen evaluation protocol")
-        frozen = json.loads((HOLDOUT / "manifest.json").read_text()) if (HOLDOUT / "manifest.json").is_file() else {}
+        frozen = json.loads((holdout_path() / "manifest.json").read_text()) if (holdout_path() / "manifest.json").is_file() else {}
         st.write(frozen.get("temporal_policy", "Original training and development artifacts are used for application inference."))
         if frozen:
             st.write(frozen["eligibility"])

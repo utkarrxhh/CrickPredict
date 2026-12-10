@@ -18,3 +18,9 @@ models/*
 !models/.gitkeep
 *.db
 *.sqlite
+
+/.crickpredict-runtime/
+/.streamlit/secrets.toml
+*.zip
+*.joblib
+*.parquet

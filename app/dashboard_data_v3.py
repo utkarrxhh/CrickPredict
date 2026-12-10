@@ -19,10 +19,10 @@ REFERENCES = ROOT / "data" / "reference" / "ipl_squads_v1"
 FIXTURE_FIELDS = ("match_date", "team_one", "team_two", "venue", "source", "toss_winner", "toss_decision")
 
 
-def load_squad_history():
+def load_squad_history(data=None):
     frame = read_development("player_match_stats", [
         "player_id", "player_name", "team", "match_date", "roster_listed", "participated_regular",
-    ])
+    ], data=data)
     used = frame.loc[frame["roster_listed"] | frame["participated_regular"]]
     return SquadHistory(used, datetime.now(timezone.utc).isoformat())
 
@@ -111,14 +111,14 @@ def apply_availability(draft, confirmed, substitutes):
     return changed
 
 
-def other_franchise_pilot():
-    meta = read_development("matches", ["match_date", "team_1", "team_2", "venue"], match_ids=[PILOT_ID]).iloc[0]
+def other_franchise_pilot(data=None):
+    meta = read_development("matches", ["match_date", "team_1", "team_2", "venue"], data=data, match_ids=[PILOT_ID]).iloc[0]
     context = match_context(
         pd.Timestamp(meta["match_date"]).date(), meta["team_1"], meta["team_2"], meta["venue"],
     )
     draft = read_candidate_csv(PILOT_FILE.read_bytes())
     draft["team"] = draft["team"].map(canonical_franchise)
-    appeared = read_development("player_match_stats", ["player_id", "team"], match_ids=[PILOT_ID])
+    appeared = read_development("player_match_stats", ["player_id", "team"], data=data, match_ids=[PILOT_ID])
     appeared["team"] = appeared["team"].map(canonical_franchise)
     if not set(zip(draft["player_id"], draft["team"])) <= set(zip(appeared["player_id"], appeared["team"])):
         raise ValueError("Illustrative pilot contains a player outside the historical match.")

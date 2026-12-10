@@ -17,6 +17,8 @@ from crickpredict.features.advanced import AdvancedFeatureEngine
 from crickpredict.features.inference import HISTORY_COLUMNS, InferenceFeatureEngine, METADATA
 from crickpredict.features.role_history import DELIVERY_COLUMNS, INNINGS_COLUMNS, STATS_COLUMNS, RoleHistoryBuilder
 
+from app.runtime_paths import runtime_root
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed"
 ARTIFACTS = ROOT / "artifacts"
@@ -165,12 +167,26 @@ def export_csv(frame):
     return safe.to_csv(index=False).encode("utf-8")
 
 
-def development_ids(data=DATA):
+def runtime_data():
+    root = runtime_root.get()
+    return root / "data" / "processed" if root is not None else DATA
+
+
+def runtime_artifacts():
+    root = runtime_root.get()
+    return root / "artifacts" if root is not None else ARTIFACTS
+
+
+def development_ids(data=None):
+    if data is None:
+        data = runtime_data()
     split = pd.read_parquet(data / "match_temporal_split.parquet", columns=["match_id", "split"])
     return sorted(split.loc[split["split"].isin(["train", "validation"]), "match_id"].astype(str).unique())
 
 
-def read_development(name, columns, data=DATA, match_ids=None):
+def read_development(name, columns, data=None, match_ids=None):
+    if data is None:
+        data = runtime_data()
     allowed = development_ids(data)
     ids = allowed if match_ids is None else sorted(set(match_ids))
     if not ids or not set(ids) <= set(allowed):
@@ -182,7 +198,9 @@ def read_development(name, columns, data=DATA, match_ids=None):
     return frame
 
 
-def load_catalog(data=DATA):
+def load_catalog(data=None):
+    if data is None:
+        data = runtime_data()
     players = pd.read_parquet(data / "players.parquet", columns=["player_id", "canonical_name"])
     matches = read_development("matches", ["team_1", "team_2", "venue"], data=data)
     registry = dict(zip(players["player_id"].astype(str), players["canonical_name"].astype(str)))
@@ -190,7 +208,11 @@ def load_catalog(data=DATA):
     return registry, teams, sorted(set(matches["venue"].dropna()))
 
 
-def load_predictor(data=DATA, artifacts=ARTIFACTS):
+def load_predictor(data=None, artifacts=None):
+    if data is None:
+        data = runtime_data()
+    if artifacts is None:
+        artifacts = runtime_artifacts()
     history = read_development("player_match_stats", [*HISTORY_COLUMNS, *STATS_COLUMNS], data=data)
     innings = read_development("innings", INNINGS_COLUMNS, data=data)
     deliveries = read_development("deliveries", DELIVERY_COLUMNS, data=data)
@@ -200,7 +222,9 @@ def load_predictor(data=DATA, artifacts=ARTIFACTS):
                             AdvancedFeatureEngine(role_history))
 
 
-def load_player_form(data=DATA):
+def load_player_form(data=None):
+    if data is None:
+        data = runtime_data()
     frame = read_development("player_match_stats", FORM_COLUMNS, data=data)
     frame["match_date"] = pd.to_datetime(frame["match_date"])
     return frame.loc[frame["roster_listed"] | frame["participated_regular"]].sort_values("match_date")
@@ -256,10 +280,12 @@ def illustrative_rules():
     return ContestRules(**json.loads((ROOT / "configs" / "optimizer_example_v1.json").read_text()))
 
 
-def read_reports():
-    fantasy = ARTIFACTS / "fantasy_v1"
+def read_reports(artifacts=None):
+    if artifacts is None:
+        artifacts = runtime_artifacts()
+    fantasy = artifacts / "fantasy_v1"
     return (
-        json.loads((ARTIFACTS / "v2_experiments" / "evaluation.json").read_text()),
+        json.loads((artifacts / "v2_experiments" / "evaluation.json").read_text()),
         json.loads((fantasy / "evaluation.json").read_text()),
         json.loads((fantasy / "manifest.json").read_text()),
     )

@@ -6,9 +6,8 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,8 +131,8 @@ def pack(destination, root=ROOT):
     return manifest
 
 
-def install(archive_path, expected_sha256, root=ROOT):
-    root, archive_path = Path(root).resolve(), Path(archive_path)
+def read_archive(archive_path, expected_sha256):
+    archive_path = Path(archive_path)
     if not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256 or ""):
         raise ValueError("Supply a trusted SHA-256 for the runtime archive")
     if archive_path.stat().st_size > MAX_ARCHIVE or digest(archive_path) != expected_sha256.lower():
@@ -142,6 +141,9 @@ def install(archive_path, expected_sha256, root=ROOT):
         names = archive.namelist()
         if len(names) != len(set(names)) or set(names) != BUNDLE_FILES | {DESCRIPTION}:
             raise ValueError("Runtime archive members do not match the release allowlist")
+        if any(stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)
+               for entry in archive.infolist()):
+            raise ValueError("Runtime archive contains a non-regular member")
         if sum(entry.file_size for entry in archive.infolist()) > MAX_CONTENT:
             raise ValueError("Runtime archive exceeds the unpacked size limit")
         declared = json.loads(archive.read(DESCRIPTION))
@@ -153,6 +155,12 @@ def install(archive_path, expected_sha256, root=ROOT):
         if declared["files"][name] != expected:
             raise ValueError(f"Runtime archive member fingerprint differs: {name}")
     _frozen_check(files)
+    return declared, files
+
+
+def install(archive_path, expected_sha256, root=ROOT):
+    root = Path(root).resolve()
+    declared, files = read_archive(archive_path, expected_sha256)
     for name in files:
         destination = root / name
         if destination.resolve() != destination:
@@ -174,29 +182,6 @@ def install(archive_path, expected_sha256, root=ROOT):
             finally:
                 staged.unlink()
     return declared
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        raise ValueError("Use a direct HTTPS runtime bundle URL")
-
-
-def install_from_https(url, expected_sha256, root=ROOT):
-    parsed = urlsplit(url)
-    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-        raise ValueError("Use a direct HTTPS runtime bundle URL")
-    if not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256 or ""):
-        raise ValueError("Supply a trusted SHA-256 for the runtime archive")
-    with TemporaryDirectory(prefix="crickpredict-download-") as directory:
-        artifact = Path(directory) / "runtime.zip"
-        with build_opener(NoRedirect).open(url, timeout=20) as response, artifact.open("xb") as stream:
-            total = 0
-            while chunk := response.read(256 * 1024):
-                total += len(chunk)
-                if total > MAX_ARCHIVE:
-                    raise ValueError("Remote runtime archive exceeds the size limit")
-                stream.write(chunk)
-        return install(artifact, expected_sha256, root)
 
 
 def main():

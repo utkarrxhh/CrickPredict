@@ -1,0 +1,26 @@
+# Only inputs consumed by deploy/Dockerfile.smoke.
+**
+!packages.txt
+!.streamlit/config.toml
+!app/**
+!configs/**
+!deploy/**
+!release/runtime-v3.json
+!src/**
+!tests/fixtures/**
+
+# Keep local runtime and credentials out even inside an allowed directory.
+**/.crickpredict-runtime
+**/.crickpredict-runtime/**
+**/.git
+**/.git/**
+**/__pycache__
+**/__pycache__/**
+**/.env
+**/.env.*
+**/secrets.toml
+**/*.zip
+**/*.joblib
+**/*.parquet
+**/*.pem
+**/*.key

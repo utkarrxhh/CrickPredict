@@ -10,7 +10,7 @@ import streamlit as st
 from app.dashboard_data_v1 import (
     CSVProvider, FIRST_PREDICTION_DATE, MAX_CANDIDATES, ROLES, STATUSES,
     ManualProvider, MatchContext, PilotProvider, empty_candidates, example_candidates, export_csv,
-    illustrative_rules, load_catalog, load_player_form, load_predictor, optimize_match, read_reports, score_match,
+    illustrative_rules, load_catalog, load_player_form, load_predictor, optimize_match, read_reports, runtime_artifacts, runtime_data, score_match,
 )
 from crickpredict.fantasy.optimizer import ContestRules
 
@@ -35,10 +35,26 @@ POINT_CONFIG = {
                 "conditional_p90", "prediction_interval_width"}
 }
 
-catalog = st.cache_data(show_spinner=False)(load_catalog)
-form_history = st.cache_data(show_spinner="Loading player form…")(load_player_form)
-evaluation_reports = st.cache_data(show_spinner=False)(read_reports)
-predictor_resource = st.cache_resource(show_spinner="Loading cached models and development history…")(load_predictor)
+_catalog = st.cache_data(show_spinner=False)(load_catalog)
+_form_history = st.cache_data(show_spinner="Loading player form…")(load_player_form)
+_evaluation_reports = st.cache_data(show_spinner=False)(read_reports)
+_predictor_resource = st.cache_resource(show_spinner="Loading cached models and development history…")(load_predictor)
+
+
+def catalog():
+    return _catalog(runtime_data())
+
+
+def form_history():
+    return _form_history(runtime_data())
+
+
+def evaluation_reports():
+    return _evaluation_reports(runtime_artifacts())
+
+
+def predictor_resource():
+    return _predictor_resource(runtime_data(), runtime_artifacts())
 
 
 @st.cache_data(show_spinner=False)

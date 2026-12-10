@@ -12,7 +12,7 @@ from app import crickpredict_dashboard_v1 as legacy
 from app import crickpredict_dashboard_v2 as premium
 from app.dashboard_data_v1 import (
     FIRST_PREDICTION_DATE, MAX_CANDIDATES, empty_candidates, export_csv, illustrative_rules,
-    optimize_match, read_candidate_csv,
+    optimize_match, read_candidate_csv, runtime_data,
 )
 from app.dashboard_data_v3 import (
     FIXTURE_FIELDS, REFERENCES, add_suggestions, apply_availability, candidate_match, load_squad_history,
@@ -33,8 +33,8 @@ def use_match_defaults(context):
     st.session_state.v3_context_revision = st.session_state.get("v3_context_revision", 0) + 1
 
 
-def load_example():
-    context, draft = non_default_pilot()
+def load_example(data=None):
+    context, draft = non_default_pilot(data)
     use_match_defaults(context)
     st.session_state.update({
         "active_page": "Match Centre",
@@ -66,7 +66,7 @@ def overview():
     with st.container(border=True):
         st.subheader("Try Mumbai Indians vs Royal Challengers Bengaluru")
         st.write("Open a historical match with illustrative contest inputs, then generate fresh projections.")
-        st.button("Load MI–RCB example", type="primary", on_click=load_example)
+        st.button("Load MI–RCB example", type="primary", on_click=load_example, args=(runtime_data(),))
     st.caption("Match Centre also accepts manual inputs, candidate CSVs and user-verified squad references.")
 
 
@@ -125,7 +125,7 @@ def choose_suggestions(first, second, season, day, reference):
     signature = (first, second, day, reference.identifier if reference else None)
     if st.button("Load suggested squads", disabled=not first or not second):
         try:
-            table = historical_squads().suggest(first, second, season, day, reference=reference)
+            table = historical_squads(runtime_data()).suggest(first, second, season, day, reference=reference)
             st.session_state.v3_loaded_suggestions = (signature, table)
             st.session_state.v3_suggestion_revision = st.session_state.get("v3_suggestion_revision", 0) + 1
         except ValueError as error:
@@ -185,7 +185,7 @@ def merge_suggestions(draft, selected, reference):
 
 def candidate_grid(teams, registry):
     with st.expander("Import candidate CSV or add a registered player"):
-        st.download_button("Download MI–RCB candidate example", export_csv(non_default_pilot()[1]),
+        st.download_button("Download MI–RCB candidate example", export_csv(non_default_pilot(runtime_data())[1]),
                            "crickpredict_mi_rcb_example.csv", "text/csv")
         uploaded = st.file_uploader("Candidate inputs CSV", type="csv", key="v3_candidate_upload")
         if st.button("Replace draft with candidate CSV", disabled=uploaded is None):
@@ -196,7 +196,7 @@ def candidate_grid(teams, registry):
                 if not set(draft) <= set(empty_candidates()) or len(draft) > MAX_CANDIDATES:
                     raise ValueError("Candidate CSV columns or row count are outside the accepted format.")
                 st.session_state.v3_source = "Manually supplied candidate CSV"
-                st.session_state.v3_assumptions = "Official roles, credits and availability were supplied by the uploader."
+                st.session_state.v3_assumptions = "Roles, credits and availability were supplied by the uploader."
                 replace_draft(draft.reindex(columns=empty_candidates().columns))
             except ValueError as error:
                 st.error(str(error))
@@ -312,9 +312,9 @@ def fixture_schedule(years):
             st.session_state.v3_fixture_source = (context, source, datetime.now(timezone.utc).isoformat())
 
 
-def match_centre():
+def match_centre(squad_provider=reference_source):
     st.title("Match Centre")
-    st.button("Load MI–RCB example", on_click=load_example)
+    st.button("Load MI–RCB example", on_click=load_example, args=(runtime_data(),))
     years = list(range(FIRST_PREDICTION_DATE.year, date.today().year + 3))
     fixture_schedule(years)
     preset = st.session_state.get("v3_match_defaults")
@@ -351,7 +351,7 @@ def match_centre():
                                 key=f"v3_toss_decision_{revision}")
         st.caption("Toss is displayed as match context.")
     sync_scope(first, second, day)
-    reference = reference_source()
+    reference = squad_provider()
     selected_suggestions = choose_suggestions(first, second, season, day, reference)
 
     st.subheader("Candidate pool")
@@ -443,7 +443,7 @@ def builder():
             ]), hide_index=True, width="stretch")
 
 
-def main():
+def main(*, squad_provider=reference_source, hosted=False):
     st.set_page_config(page_title="CrickPredict · IPL Squad Workspace",
                        page_icon=str(ASSETS / "crickpredict_mark_v2.png"), layout="wide")
     st.html(ASSETS / "dashboard_v2.css")
@@ -452,11 +452,24 @@ def main():
     st.sidebar.title("CrickPredict")
     page = st.sidebar.radio("Workspace", legacy.PAGES, key="active_page", label_visibility="collapsed")
     st.sidebar.divider()
-    st.sidebar.caption("Local workspace · Historical and user-supplied squad data")
+    if hosted:
+        st.sidebar.markdown(
+            "Historical data: [Cricsheet IPL](https://cricsheet.org/matches/) and "
+            "the [Cricsheet People Register](https://cricsheet.org/register/), "
+            "under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). "
+            "Credit: Cricsheet and its contributors."
+        )
+        st.sidebar.caption("Independent project. No affiliation with the IPL, Dream11 or Cricsheet.")
+        st.info(
+            "Fixtures and squads are historical or manually supplied. Predictions and lineups are "
+            "illustrative. This app has no live feed for confirmed fixtures, squads or playing XIs."
+        )
+    else:
+        st.sidebar.caption("Local workspace · Historical and user-supplied squad data")
     if page in ("Overview", "Match Centre", "Player Predictions", "Fantasy Team Builder"):
         premium.match_header()
     {
-        "Overview": overview, "Match Centre": match_centre, "Player Predictions": premium.player_predictions,
+        "Overview": overview, "Match Centre": lambda: match_centre(squad_provider), "Player Predictions": premium.player_predictions,
         "Fantasy Team Builder": builder, "Alternative Lineups": legacy.alternatives,
         "Model Analytics": premium.analytics, "Player Explorer": legacy.explorer,
     }[page]()

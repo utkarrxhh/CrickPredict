@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import sys
+from subprocess import SubprocessError
 from zipfile import BadZipFile
 
 import streamlit as st
@@ -11,18 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 for directory in (ROOT, ROOT / "src"):
     sys.path.insert(0, str(directory))
 
-from deploy.bundle_v3 import install_from_https, ready
+from app.runtime_paths import runtime_root
+from deploy.runtime_v3 import ensure_runtime
 
 
-@st.cache_resource(show_spinner=False)
 def bootstrap():
-    if not ready(ROOT):
-        url = os.environ.get("CRICKPREDICT_BUNDLE_URL")
-        sha = os.environ.get("CRICKPREDICT_BUNDLE_SHA256")
-        if not url or not sha:
-            return False
-        install_from_https(url, sha, ROOT)
-    return ready(ROOT)
+    key = "CRICKPREDICT_BUNDLE_URL"
+    url = os.environ.get(key)
+    if not url:
+        try:
+            url = st.secrets[key]
+        except (FileNotFoundError, KeyError):
+            url = None
+    return ensure_runtime(url or None)
 
 
 def session_squad_reference():
@@ -36,7 +38,8 @@ def session_squad_reference():
         st.download_button("Download squad reference template",
                            export_csv(pd.DataFrame(columns=REFERENCE_FIELDS)),
                            "crickpredict_squad_reference_template.csv", "text/csv")
-        uploaded = st.file_uploader("Source-attributed squad CSV", type="csv", key="hosted_squad_upload")
+        uploaded = st.file_uploader("Source-attributed squad CSV", type="csv", key="hosted_squad_upload",
+                                    max_upload_size=2)
         attested = st.checkbox("I checked the squad entries against their listed sources")
         if st.button("Use squad reference", disabled=uploaded is None):
             try:
@@ -57,7 +60,7 @@ def session_squad_reference():
 def main():
     try:
         available = bootstrap()
-    except (OSError, ValueError, KeyError, TypeError, BadZipFile):
+    except (OSError, ValueError, KeyError, TypeError, BadZipFile, SubprocessError):
         # Bootstrap errors may contain signed URLs. Show only generic diagnostics.
         st.error("Runtime bundle setup failed. Check the approved source, checksum and workspace files.")
         return
@@ -67,10 +70,11 @@ def main():
 
     from app import crickpredict_dashboard_v3 as dashboard
 
-    # The hosted entry point has its own squad-provider boundary. The local
-    # dashboard keeps the original persistent reference store.
-    dashboard.reference_source = session_squad_reference
-    dashboard.main()
+    token = runtime_root.set(available)
+    try:
+        dashboard.main(squad_provider=session_squad_reference, hosted=True)
+    finally:
+        runtime_root.reset(token)
 
 
 if __name__ == "__main__":

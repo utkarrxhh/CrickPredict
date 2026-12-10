@@ -74,7 +74,7 @@ These results use **retrospectively eligible candidate pools and reconstructed s
 
 ## Install and run
 
-Use **Python 3.13** from the repository root. The pinned runtime file is separate from development and plotting dependencies. Apple Silicon was verified. Debian Linux with the CPU-only XGBoost wheel is the deployment target and still requires a host smoke test. The Mac XGBoost wheel dynamically links OpenMP, so a fresh Mac needs a compatible `libomp` runtime.
+Use **Python 3.13** from the repository root. The pinned runtime file is separate from development and plotting dependencies. Apple Silicon and Debian Linux AMD64 under Rosetta passed the hosted smoke. Native Community Cloud validation remains pending. The Mac XGBoost wheel dynamically links OpenMP, so a fresh Mac needs a compatible `libomp` runtime.
 
 ```bash
 python3.13 -m venv .venv
@@ -83,19 +83,13 @@ python3.13 -m venv .venv
 
 ### Provision the artifacts
 
-A source-only checkout needs a trusted runtime archive obtained through an approved channel. The archive and source datasets are not included in the public staging proposal. If working in the prepared original workspace, the app can use its existing files. Maintainers can generate a deterministic archive from that workspace:
+The hosted entry point requires the exact archive listed in the [runtime manifest](release/runtime-v3.json). While it remains private, obtain it through an approved channel. The versioned asset and Community Cloud settings are documented in the [deployment runbook](docs/release_deployment_v3.md). To provision an isolated local checkout, run:
 
 ```bash
-PYTHONPATH=src:. .venv/bin/python -m deploy.bundle_v3 pack /tmp/crickpredict-v3-runtime.zip
+.venv/bin/python -m deploy.runtime_v3 install /path/to/approved-runtime.zip
 ```
 
-In a clean checkout, replace the placeholders with the approved archive path and its independently obtained SHA-256:
-
-```bash
-.venv/bin/python -m deploy.bundle_v3 install /path/to/approved-runtime.zip --sha256 TRUSTED_SHA256
-```
-
-The installer checks archive and member hashes, rejects unexpected files, and refuses to overwrite differing files. The recorded private build contains development-only projections for 1,095 matches, frozen fantasy artifacts, attribution notices, and aggregate reports. Its [runtime manifest](release/runtime-v3.json) lists members and sizes.
+The installer checks the pinned archive and every payload file before publishing a checksum-versioned cache. The bundle contains projections for 1,095 development matches, frozen fantasy artifacts, attribution notices and aggregate reports. The separate player projection contains 816 identities, including 74 absent from development player-match statistics. See the [deployment guide](docs/release_deployment_v3.md) and [runtime distribution notice](docs/runtime_distribution_notice_v3.md).
 
 ### Launch locally
 
@@ -114,10 +108,10 @@ Open `http://127.0.0.1:8501`. Choose **Load MI–RCB example**, then **Load sugg
 After provisioning only the approved runtime bundle, run:
 
 ```bash
-.venv/bin/python -m deploy.smoke_v3
+.venv/bin/python -m deploy.smoke_v3 --archive /path/to/approved-runtime.zip
 ```
 
-For the complete regression suite, use the prepared research workspace with original approved datasets and experiment artifacts. The compact runtime deliberately omits those regression inputs.
+For the complete regression suite, use an isolated test checkout with metadata-preserving copies of the approved research datasets and experiment artifacts. Set `CRICKPREDICT_TEST_ARCHIVE` to the private candidate to include the hosted runtime security tests. The compact runtime omits research-only preservation fixtures. The [Linux test scope](docs/release_deployment_v3.md#linux-test-scope) lists the exact research-dependent exclusions and their rationale.
 
 ```bash
 .venv/bin/python -m pip install --only-binary=:all: -r deploy/requirements-dev.txt
@@ -126,7 +120,7 @@ PYTHONPATH=src:. .venv/bin/python -m scripts.run_crickpredict_regressions_v2
 
 ## Attribution and limitations
 
-IPL match data and player identities come from Cricsheet and the Cricsheet People Register. The checked source archive and register use the **Open Data Commons Attribution License 1.0**. The project’s source-code license is a separate decision. [Cricsheet license](https://cricsheet.org/licensing/) · [People Register](https://cricsheet.org/register/) · [Repository attribution](data/reference/cricsheet_register/ATTRIBUTION.md) · [Release licensing review](docs/release_licensing_v3.md)
+IPL match data and player identities come from Cricsheet and the Cricsheet People Register. The checked source archive and register use the **Open Data Commons Attribution License 1.0**. Project-owned source code is available under the [MIT License](LICENSE). [Cricsheet license](https://cricsheet.org/licensing/) · [People Register](https://cricsheet.org/register/) · [Repository attribution](data/reference/cricsheet_register/ATTRIBUTION.md) · [Release licensing review](docs/release_licensing_v3.md)
 
 Upcoming match context and squad information are entered manually or imported. Historical squad suggestions reflect prior appearances, not verified current membership. The project has no automated live IPL feed or official historical credits. Future work includes prospective candidate-pool evaluation, approved fixture and lineup adapters, player-specific calibration and a joint lineup risk model.
 
