@@ -19,8 +19,8 @@ from crickpredict.fantasy.intelligence import NON_BOWLER, PRIMARY
 from crickpredict.fantasy.optimizer import ContestRules
 
 ASSETS = Path(__file__).with_name("assets_v2")
-LIME = "#c8f469"
-TEAL = "#46c5a0"
+LIME = "#769717"
+TEAL = "#007d71"
 POINT_FIELDS = previous.PREDICTION_COLUMNS
 AVAILABILITY = {
     "confirmed_starting_xi": "Confirmed XI", "nominated_substitute": "Substitute",
@@ -171,7 +171,8 @@ def points_plot(frame, priority):
             y=alt.Y("Player:N", sort=ordered, title=None),
             yOffset="Projection:N",
             color=alt.Color("Projection:N", scale=alt.Scale(domain=["Conditional", "Participation-adjusted"],
-                                                             range=[TEAL, LIME])),
+                                                             range=[TEAL, LIME]),
+                            legend=alt.Legend(orient="bottom", columns=1)),
             tooltip=["Player", "Projection", alt.Tooltip("Points:Q", format=".2f")],
         ).properties(height=height)
         st.altair_chart(chart, width="stretch")
@@ -365,7 +366,8 @@ def analytics():
                         axis=alt.Axis(labelOverlap=False)),
             )
             rules = chart.mark_rule(color=TEAL, strokeWidth=3).encode(
-                x=alt.X("Low:Q", title="MAE with 95% match-bootstrap interval", scale=alt.Scale(zero=False)), x2="High:Q",
+                x=alt.X("Low:Q", title=["MAE with 95%", "match-bootstrap interval"],
+                        scale=alt.Scale(zero=False)), x2="High:Q",
             )
             dots = chart.mark_point(color=LIME, filled=True, size=80).encode(x="MAE:Q",
                                                                             tooltip=["Method", "MAE", "Low", "High"])
