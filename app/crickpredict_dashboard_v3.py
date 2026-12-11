@@ -388,12 +388,12 @@ def match_centre(squad_provider=reference_source):
 def franchise_chart(counts, size):
     rows = pd.DataFrame({"Franchise": list(counts), "Players": list(counts.values())})
     chart = alt.Chart(rows).encode(
-        y=alt.Y("Franchise:N", sort=None, title=None, axis=alt.Axis(labelLimit=340)),
+        y=alt.Y("Franchise:N", sort=None, title=None, axis=alt.Axis(labelLimit=140)),
         x=alt.X("Players:Q", scale=alt.Scale(domain=[0, size]), axis=alt.Axis(tickMinStep=1)),
         tooltip=["Franchise", "Players"],
     )
     bars = chart.mark_bar(color=premium.TEAL, size=23, cornerRadiusEnd=4)
-    labels = chart.mark_text(align="right", dx=-8, color="#09151d", fontWeight="bold").encode(text="Players:Q")
+    labels = chart.mark_text(align="right", dx=-8, color="#ffffff", fontWeight="bold").encode(text="Players:Q")
     st.altair_chart((bars + labels).properties(height=max(116, len(rows) * 44)), width="stretch")
 
 

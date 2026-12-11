@@ -490,7 +490,7 @@ def explorer():
     cards[1].metric("Batting runs", int(selection["batting_runs"].sum()))
     cards[2].metric("Credited wickets", int(selection["wickets_credited"].sum()))
     lines = st.columns(2)
-    lines[0].line_chart(selection, x="match_date", y="batting_runs", color="#24654b", height=230)
+    lines[0].line_chart(selection, x="match_date", y="batting_runs", color="#007d71", height=230)
     lines[1].line_chart(selection, x="match_date", y="wickets_credited", color="#99793e", height=230)
     st.dataframe(selection[["match_date", "team", "opponent", "batting_runs", "wickets_credited",
                             "legal_balls_bowled", "catches"]].sort_values("match_date", ascending=False),

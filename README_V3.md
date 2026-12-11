@@ -2,6 +2,8 @@
 
 **IPL fantasy player forecasting, uncertainty visualization, and constrained lineup optimization.** CrickPredict turns a user-supplied match pool into scenario-specific fantasy projections and a feasible XI. The portfolio release combines an IPL-wide Streamlit dashboard with a frozen walk-forward evaluation and a separately provisioned runtime bundle.
 
+**[Live Demo](https://crickpredict-ai.streamlit.app/)**
+
 ![CrickPredict V3 overview with the Mumbai–Bengaluru pilot](docs/screenshots_v3/01-overview.png)
 
 ## What it demonstrates
@@ -11,17 +13,29 @@
 - **Separate forecasting and availability.** Two frozen XGBoost models estimate conditional fantasy points under bowler and non-bowler scenarios. Manually supplied activation probabilities produce an adjusted mean.
 - **Binary optimization** of player selection and captaincy under versioned budget, role, and franchise constraints.
 
+## Cloud acceptance
+
+The public Streamlit Community Cloud deployment on `deployment/v3.0.1` at commit `6c32242` passed these checks:
+
+- Anonymous visitors opened the dashboard without signing in.
+- The historical Mumbai Indians–Royal Challengers Bengaluru pilot produced 22 player predictions and an optimal Fantasy XI displaying 693.72 projected points.
+- The original 91-credit session retained its lineup while a separate incognito session with a 100-credit budget produced 707.71 projected points using 94 credits.
+- Three alternative lineups were generated and the frozen model analytics rendered.
+- The post-reboot replay regenerated predictions and the same displayed optimization objective.
+
+The deployment uses historical or manually supplied fixtures and squads. The MI–RCB replay uses illustrative roles, credits and availability assumptions.
+
 ## Dashboard tour
 
 | Screen | What to inspect |
 |---|---|
 | [Overview](docs/screenshots_v3/01-overview.png) | Start the illustrative Mumbai–Bengaluru replay |
 | [Match Centre](docs/screenshots_v3/02-match-centre.png) | Select a fixture and build a pool using dated historical hints or a source-attributed squad import |
-| [Player Predictions](docs/screenshots_v3/03-player-predictions.png) | Compare conditional and participation-adjusted means |
-| [Conditional Uncertainty](docs/screenshots_v3/04-conditional-uncertainty.png) | Inspect the median and P10–P90 interval for each scoring scenario |
-| [Optimized Fantasy XI](docs/screenshots_v3/05-optimized-fantasy-xi.png) | Inspect the selected players, captaincy, credits, and franchise balance |
+| [Player Predictions](docs/screenshots_v3/03-player-predictions.png) | Compare conditional and participation-adjusted means, then open the [Conditional intervals tab](docs/screenshots_v3/04-conditional-uncertainty.png) for the median and P10–P90 interval |
+| [Fantasy Team Builder](docs/screenshots_v3/05-optimized-fantasy-xi.png) | Inspect the selected players, captaincy, credits, and franchise balance |
 | [Alternative Lineups](docs/screenshots_v3/06-alternative-lineups.png) | Compare sequential alternatives and exposure |
-| [Final Model Analytics](docs/screenshots_v3/07-final-model-analytics.png) | Compare baselines and match-bootstrap intervals on the frozen holdout |
+| [Model Analytics](docs/screenshots_v3/07-final-model-analytics.png) | Compare baselines and match-bootstrap intervals on the frozen holdout |
+| Player Explorer | Review a registered player's batting and bowling form in historical development matches |
 
 ## Architecture
 
@@ -74,7 +88,7 @@ These results use **retrospectively eligible candidate pools and reconstructed s
 
 ## Install and run
 
-Use **Python 3.13** from the repository root. The pinned runtime file is separate from development and plotting dependencies. Apple Silicon and Debian Linux AMD64 under Rosetta passed the hosted smoke. Native Community Cloud validation remains pending. The Mac XGBoost wheel dynamically links OpenMP, so a fresh Mac needs a compatible `libomp` runtime.
+Use **Python 3.13** from the repository root. The pinned runtime file is separate from development and plotting dependencies. Apple Silicon and Debian Linux AMD64 under Rosetta passed the hosted smoke. The public deployment passed the cloud acceptance checks above. The Mac XGBoost wheel dynamically links OpenMP, so a fresh Mac needs a compatible `libomp` runtime.
 
 ```bash
 python3.13 -m venv .venv

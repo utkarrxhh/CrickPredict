@@ -4,3 +4,22 @@ gatherUsageStats = false
 [server]
 headless = true
 maxUploadSize = 2
+
+[theme]
+base = "dark"
+primaryColor = "#347859"
+showWidgetBorder = true
+
+[theme.dark]
+backgroundColor = "#090f19"
+secondaryBackgroundColor = "#131e2c"
+textColor = "#edf5ff"
+linkColor = "#c8f469"
+borderColor = "#63768c"
+
+[theme.light]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef2f7"
+textColor = "#182536"
+linkColor = "#256047"
+borderColor = "#687b91"

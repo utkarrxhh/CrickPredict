@@ -1,4 +1,48 @@
-/* Keep long franchise labels and bars within the full dashboard content area. */
-[data-testid="stVegaLiteChart"] {
+/* Use the active Streamlit foreground for the card tint. Metric text and
+   semantic delta colors stay under Streamlit's light and dark themes. */
+[data-testid="stMain"] [data-testid="stMetric"] {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  min-width: 0;
+}
+
+[data-testid="stMain"] :is([data-testid="stMetricLabel"], [data-testid="stMetricValue"]) p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Streamlit uses white text on its filled primary buttons. */
+[data-testid="stAppViewContainer"] [data-testid="stBaseButton-primary"] {
+  color: white;
+}
+
+[data-testid="stMainBlockContainer"] {
+  container-type: inline-size;
+}
+
+[data-testid="stMain"] [data-testid="stVegaLiteChart"] {
   max-width: 100%;
+}
+
+/* Size columns by the available content width, including when the sidebar
+   is open on a tablet. Dataframes keep their own scroll containers. */
+@container (max-width: 600px) {
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+  }
+
+  [data-testid="stMainBlockContainer"] [data-testid="stColumn"] {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-inline: 1rem;
+  }
+
+  .cp-banner, .cp-match, .cp-player-chip {
+    overflow-wrap: anywhere;
+  }
 }
